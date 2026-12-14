@@ -25,6 +25,25 @@ npm run preview
 
 The app source is in `src/`. Styling uses Tailwind CSS and icons come from `lucide-react`.
 
+## Quality checks
+
+```sh
+npm test
+npm run lint
+npm run format:check
+npm run build
+```
+
+Use `npm run format` to apply Prettier formatting. Tests use Vitest, React Testing Library, and jsdom.
+
+## Project structure
+
+- `src/core/` — bundle generation, file/exclusion helpers, settings, presets, and localization
+- `src/components/` — entry screens, project/output panels, and dialogs
+- `src/App.tsx` — application state and workflow orchestration
+
+Settings, including the selected language and output options, are stored in browser local storage.
+
 ## Docker
 
 Build and run the production container:
