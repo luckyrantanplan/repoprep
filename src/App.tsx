@@ -136,8 +136,144 @@ const PROMPT_PRESETS = [
 
 const SETTINGS_STORAGE_KEY = 'repofuse-settings-v1';
 
+const FRENCH_TRANSLATIONS: Record<string, string> = {
+  '100% Browser-Local': '100 % dans le navigateur',
+  'Language': 'Langue',
+  'Bundle local folders & codebases into clean, token-optimized LLM prompts':
+    'Transformez des dossiers et projets locaux en prompts optimisés pour les LLM',
+  'Select Folder': 'Choisir un dossier',
+  'Add Folder': 'Ajouter un dossier',
+  'Select Files': 'Choisir des fichiers',
+  'Add Files': 'Ajouter des fichiers',
+  'Simple View': 'Vue simplifiée',
+  'Load Sample Project': 'Charger un projet exemple',
+  Clear: 'Effacer',
+  'Clear all files from workspace': 'Supprimer tous les fichiers de l’espace de travail',
+  'Workspace cleared': 'Espace de travail effacé',
+  'Drop a project folder or files here': 'Déposez un dossier de projet ou des fichiers ici',
+  'Drop Folders or Files Here': 'Déposez des dossiers ou des fichiers ici',
+  '100% client-side ingestion • Nested folders & smart exclusions preserved':
+    'Importation entièrement locale • Dossiers imbriqués et exclusions intelligentes conservés',
+  'lockfiles, and binaries while calculating real-time LLM token budgets.':
+    'les fichiers de verrouillage et binaires, tout en estimant les jetons LLM en temps réel.',
+  'Choose Local Folder': 'Choisir un dossier local',
+  'Choose Individual Files': 'Choisir des fichiers individuels',
+  'Try Sample Codebase': 'Essayer un projet exemple',
+  'Smart Exclusions': 'Exclusions intelligentes',
+  'Interactive tri-state file tree with instant glob filters, binary skipping & size guards.':
+    'Arborescence interactive, filtres glob instantanés, exclusion des binaires et limite de taille.',
+  'Markdown, XML & JSON': 'Markdown, XML et JSON',
+  'Optimized structured templates including Claude CDATA XML and custom prompt wrappers.':
+    'Formats structurés optimisés, dont le XML CDATA pour Claude et les prompts personnalisés.',
+  'Token Estimates': 'Estimation des jetons',
+  'Code-aware token estimates update as you select files to help track bundle size.':
+    'L’estimation des jetons s’actualise lors de la sélection des fichiers.',
+  'Your codebase is ready': 'Votre projet est prêt',
+  'files selected': 'fichiers sélectionnés',
+  'estimated tokens': 'jetons estimés',
+  format: 'format',
+  'Download': 'Télécharger',
+  'Advance': 'Options avancées',
+  'Reading local files...': 'Lecture des fichiers locaux...',
+  'Smart Exclusions & Filters': 'Exclusions et filtres intelligents',
+  'Dependencies (node_modules, venv, vendor)': 'Dépendances (node_modules, venv, vendor)',
+  'Version Control (.git, .svn, .hg)': 'Contrôle de version (.git, .svn, .hg)',
+  'Build & Cache (dist, build, .next, coverage)': 'Compilation et cache (dist, build, .next, coverage)',
+  'Lockfiles (package-lock.json, yarn.lock, etc.)': 'Fichiers de verrouillage (package-lock.json, yarn.lock, etc.)',
+  'Environment & Secrets (.env*, *.pem, *.key)': 'Environnement et secrets (.env*, *.pem, *.key)',
+  'Minified & Source Maps (*.min.js, *.map)': 'Fichiers minifiés et source maps (*.min.js, *.map)',
+  'Test Suites (*.test.*, *.spec.*, __tests__)': 'Tests (*.test.*, *.spec.*, __tests__)',
+  'Hidden Dotfiles & IDE (.vscode, .idea, .DS_Store)': 'Fichiers cachés et IDE (.vscode, .idea, .DS_Store)',
+  active: 'actifs',
+  'Skip files larger than': 'Ignorer les fichiers de plus de',
+  'Custom Exclude Patterns (comma-separated)': 'Motifs d’exclusion personnalisés (séparés par des virgules)',
+  'Reset manual checkbox overrides to match rules': 'Réinitialiser les choix manuels selon les règles',
+  'Sync rules': 'Appliquer les règles',
+  'e.g. *.svg, migrations/, *.stories.tsx': 'ex. *.svg, migrations/, *.stories.tsx',
+  'Project Files': 'Fichiers du projet',
+  'Show excluded': 'Afficher les fichiers exclus',
+  'Filter files by name or path...': 'Filtrer par nom ou chemin...',
+  'Select All': 'Tout sélectionner',
+  'Deselect All': 'Tout désélectionner',
+  Expand: 'Développer',
+  Collapse: 'Réduire',
+  'No matching files found.': 'Aucun fichier correspondant.',
+  'Click any file to inspect': 'Cliquez sur un fichier pour l’inspecter',
+  'binary skipped': 'fichiers binaires ignorés',
+  'Token Estimate': 'Estimation des jetons',
+  'estimated tokens across': 'jetons estimés pour',
+  files: 'fichiers',
+  lines: 'lignes',
+  'Largest Files': 'Fichiers les plus volumineux',
+  'Format:': 'Format :',
+  'Directory Tree': 'Arborescence',
+  'File Metadata': 'Métadonnées des fichiers',
+  'Line Numbers': 'Numéros de ligne',
+  'Strip Blank Lines': 'Supprimer les lignes vides',
+  'Prompt Instructions:': 'Instructions du prompt :',
+  'None (Raw Context)': 'Aucune (contexte brut)',
+  'Code Review & Bug Hunt': 'Revue de code et recherche de bugs',
+  'Architecture & Refactoring': 'Architecture et refactorisation',
+  'Generate README & Docs': 'Générer le README et la documentation',
+  'Implement New Feature': 'Implémenter une fonctionnalité',
+  'Placement:': 'Position :',
+  'Prepend (Top)': 'Au début',
+  'Append (Bottom)': 'À la fin',
+  'Enter custom system instructions or prompt task to wrap around your codebase...':
+    'Saisissez des instructions système ou une tâche à ajouter autour du code...',
+  'Generated Context Output': 'Contexte généré',
+  'Copied!': 'Copié !',
+  'Copy to Clipboard': 'Copier dans le presse-papiers',
+  'Download Bundle': 'Télécharger le contexte',
+  'Showing first': 'Affichage des premiers',
+  'characters for smooth UI performance. Copy & Download include the full':
+    'caractères pour préserver les performances. La copie et le téléchargement incluent les',
+  chars: 'caractères',
+  'Render Full Preview': 'Afficher l’aperçu complet',
+  'Full preview rendered': 'Aperçu complet affiché',
+  'Truncate preview': 'Réduire l’aperçu',
+  'No files selected for output': 'Aucun fichier sélectionné pour la sortie',
+  'Check files or folders in the left project tree, or adjust your Smart Exclusion filters to include source files.':
+    'Sélectionnez des fichiers ou dossiers dans l’arborescence, ou modifiez les exclusions pour inclure les fichiers source.',
+  'Language:': 'Langue :',
+  'Size:': 'Taille :',
+  tokens: 'jetons',
+  'Included in Bundle': 'Inclus dans le contexte',
+  'Excluded (Click to Include)': 'Exclu (cliquer pour inclure)',
+  'Top Token-Heavy Selected Files': 'Fichiers sélectionnés les plus volumineux en jetons',
+  'of bundle tokens': 'des jetons du contexte',
+  Exclude: 'Exclure',
+  'Toggle all files in folder': 'Modifier la sélection du dossier',
+  'Binary file automatically skipped': 'Fichier binaire ignoré automatiquement',
+  'Exclude file': 'Exclure le fichier',
+  'Include file': 'Inclure le fichier',
+  'Large file': 'Fichier volumineux',
+  'Preview file': 'Aperçu du fichier',
+  'Loaded 1 file into workspace': '1 fichier chargé dans l’espace de travail',
+  'Loaded {count} files into workspace': '{count} fichiers chargés dans l’espace de travail',
+  'Some files could not be read.': 'Certains fichiers n’ont pas pu être lus.',
+  'Loaded sample TypeScript project (acme-analytics)': 'Projet TypeScript exemple chargé (acme-analytics)',
+  'Re-applied smart exclusion rules to all files': 'Règles d’exclusion réappliquées à tous les fichiers',
+  'Copied {count} tokens to clipboard!': '{count} jetons copiés dans le presse-papiers !',
+  'Clipboard copy failed. Try downloading the bundle instead.':
+    'Échec de la copie. Essayez plutôt de télécharger le contexte.',
+  'Downloaded {filename} ({size})': '{filename} téléchargé ({size})',
+  'Could not save settings in this browser.': 'Impossible d’enregistrer les paramètres dans ce navigateur.',
+  'Your code never leaves your browser.': 'Votre code ne quitte jamais votre navigateur.',
+  'Automatically skips': 'Ignore automatiquement',
+  'You are a principal software engineer conducting a thorough code review. Analyze the attached codebase for:\n1. Critical bugs, race conditions, or edge-case crashes\n2. Security vulnerabilities or unsafe data handling\n3. Performance bottlenecks and unnecessary re-renders/allocations\n4. Actionable refactoring recommendations with concrete code examples.':
+    'Vous êtes ingénieur logiciel principal et effectuez une revue de code approfondie. Analysez le projet fourni afin de repérer :\n1. Les bugs critiques, conditions de concurrence ou plantages aux limites\n2. Les failles de sécurité et traitements de données risqués\n3. Les problèmes de performance et rendus ou allocations inutiles\n4. Des recommandations concrètes de refactorisation avec exemples de code.',
+  'Analyze the architecture, module boundaries, and data flow of this codebase. Identify tight coupling, duplicated logic, or scalability bottlenecks, and propose a clean, modular refactoring roadmap.':
+    'Analysez l’architecture, les frontières entre modules et les flux de données de ce projet. Repérez le couplage fort, la logique dupliquée et les limites de montée en charge, puis proposez une feuille de route de refactorisation modulaire.',
+  'Based strictly on the provided codebase, write a comprehensive, developer-friendly README.md covering: Project Overview, Architecture Diagram (Mermaid), Folder Structure, Setup & Installation, Configuration, and Key APIs/Components.':
+    'À partir du code fourni uniquement, rédigez un README.md complet et pratique couvrant : présentation du projet, diagramme d’architecture (Mermaid), structure des dossiers, installation, configuration et composants ou API principaux.',
+  '\n---\nTask: Using the existing conventions, types, and architecture from the codebase above, implement the following feature cleanly without breaking existing functionality:\n[DESCRIBE YOUR FEATURE HERE]':
+    '\n---\nTâche : en respectant les conventions, types et l’architecture du code ci-dessus, implémentez proprement la fonctionnalité suivante sans régression :\n[DÉCRIVEZ LA FONCTIONNALITÉ ICI]'
+};
+
 function loadSavedSettings() {
   const defaults = {
+    language: 'en',
     exclusionPresets: DEFAULT_EXCLUSION_PRESETS,
     customPatterns: '',
     excludeLargeFiles: true,
@@ -166,6 +302,7 @@ function loadSavedSettings() {
 
     return {
       ...defaults,
+      language: saved.language === 'fr' ? 'fr' : 'en',
       exclusionPresets: DEFAULT_EXCLUSION_PRESETS.map((preset) => {
         const savedPreset = savedPresets.find(
           (candidate) => candidate && typeof candidate === 'object' && candidate.id === preset.id
@@ -635,6 +772,25 @@ export default function App() {
   const [isIngesting, setIsIngesting] = useState(false);
 
   const [savedSettings] = useState(loadSavedSettings);
+  const [language, setLanguage] = useState(savedSettings.language);
+  const t = useCallback(
+    (text) => (language === 'fr' ? FRENCH_TRANSLATIONS[text] ?? text : text),
+    [language]
+  );
+
+  const handleLanguageChange = (nextLanguage) => {
+    const preset = PROMPT_PRESETS.find((item) => item.id === promptPresetId);
+    if (preset) {
+      const currentPresetText =
+        language === 'fr' ? FRENCH_TRANSLATIONS[preset.text] ?? preset.text : preset.text;
+      if (customPromptText === currentPresetText) {
+        setCustomPromptText(
+          nextLanguage === 'fr' ? FRENCH_TRANSLATIONS[preset.text] ?? preset.text : preset.text
+        );
+      }
+    }
+    setLanguage(nextLanguage);
+  };
 
   // Exclusion & filter rules
   const [exclusionPresets, setExclusionPresets] = useState(savedSettings.exclusionPresets);
@@ -674,10 +830,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.lang = language;
+    document.title =
+      language === 'fr'
+        ? 'RepoFuse — Générateur de contexte de code'
+        : 'RepoFuse — Codebase Context Bundler';
+  }, [language]);
+
+  useEffect(() => {
     try {
       window.localStorage.setItem(
         SETTINGS_STORAGE_KEY,
         JSON.stringify({
+          language,
           exclusionPresets,
           customPatterns,
           excludeLargeFiles,
@@ -695,9 +860,10 @@ export default function App() {
       );
     } catch (error) {
       console.error('Failed to save settings:', error);
-      showToast('Could not save settings in this browser.', 'error');
+      showToast(t('Could not save settings in this browser.'), 'error');
     }
   }, [
+    language,
     exclusionPresets,
     customPatterns,
     excludeLargeFiles,
@@ -711,6 +877,7 @@ export default function App() {
     includeLineNumbers,
     includeMetadata,
     stripEmptyLines,
+    t,
     showToast
   ]);
 
@@ -815,10 +982,14 @@ export default function App() {
         });
 
         setExpandedFolders(newFolders);
-        showToast(`Loaded ${processed.length} file${processed.length === 1 ? '' : 's'} into workspace`);
+        showToast(
+          processed.length === 1
+            ? t('Loaded 1 file into workspace')
+            : t('Loaded {count} files into workspace').replace('{count}', String(processed.length))
+        );
       } catch (err) {
         console.error('Error ingesting files:', err);
-        showToast('Some files could not be read.', 'error');
+        showToast(t('Some files could not be read.'), 'error');
       } finally {
         setIsIngesting(false);
       }
@@ -853,8 +1024,8 @@ export default function App() {
         'acme-analytics/src/types'
       ])
     );
-    showToast('Loaded sample TypeScript project (acme-analytics)');
-  }, [showToast]);
+    showToast(t('Loaded sample TypeScript project (acme-analytics)'));
+  }, [showToast, t]);
 
   // File input change handlers
   const handleFileInputChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -931,7 +1102,7 @@ export default function App() {
   // Reset overrides so smart exclusions apply cleanly
   const handleReapplyRules = () => {
     setFiles((prev) => prev.map((f) => ({ ...f, manualOverride: null })));
-    showToast('Re-applied smart exclusion rules to all files');
+    showToast(t('Re-applied smart exclusion rules to all files'));
   };
 
   // Expand / collapse folders
@@ -965,7 +1136,7 @@ export default function App() {
     const found = PROMPT_PRESETS.find((p) => p.id === presetId);
     if (found) {
       setPromptPosition(found.position);
-      setCustomPromptText(found.text);
+      setCustomPromptText(t(found.text));
     }
   };
 
@@ -1151,10 +1322,10 @@ export default function App() {
     try {
       await navigator.clipboard.writeText(bundledOutput);
       setCopied(true);
-      showToast(`Copied ${formatNumber(outputStats.tokens)} tokens to clipboard!`);
+      showToast(t('Copied {count} tokens to clipboard!').replace('{count}', formatNumber(outputStats.tokens)));
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      showToast('Clipboard copy failed. Try downloading the bundle instead.', 'error');
+      showToast(t('Clipboard copy failed. Try downloading the bundle instead.'), 'error');
     }
   };
 
@@ -1185,7 +1356,11 @@ export default function App() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
-    showToast(`Downloaded ${filename} (${formatBytes(blob.size)})`);
+    showToast(
+      t('Downloaded {filename} ({size})')
+        .replace('{filename}', filename)
+        .replace('{size}', formatBytes(blob.size))
+    );
   };
 
   // ==========================================================================
@@ -1215,7 +1390,7 @@ export default function App() {
                       toggleFolderSelection(folder.path, folder.checkState);
                     }}
                     className="text-slate-600 hover:text-indigo-600 shrink-0 focus:outline-none"
-                    title="Toggle all files in folder"
+                    title={t('Toggle all files in folder')}
                   >
                     {folder.checkState === 'checked' && <CheckSquare className="w-4 h-4 text-indigo-600" />}
                     {folder.checkState === 'indeterminate' && <MinusSquare className="w-4 h-4 text-indigo-600" />}
@@ -1260,7 +1435,7 @@ export default function App() {
             >
               <div className="flex items-center gap-1.5 min-w-0 flex-1">
                 {file.isBinary ? (
-                  <span title="Binary file automatically skipped" className="shrink-0">
+                  <span title={t('Binary file automatically skipped')} className="shrink-0">
                     <FileImage className="w-3.5 h-3.5 text-slate-600" />
                   </span>
                 ) : (
@@ -1268,7 +1443,7 @@ export default function App() {
                     type="button"
                     onClick={() => toggleFileSelection(file.path)}
                     className="shrink-0 focus:outline-none"
-                    title={file.selected ? 'Exclude file' : 'Include file'}
+                    title={t(file.selected ? 'Exclude file' : 'Include file')}
                   >
                     {file.selected ? (
                       <CheckSquare className="w-4 h-4 text-emerald-700" />
@@ -1300,7 +1475,7 @@ export default function App() {
                   title={
                     file.isBinary
                       ? `${file.path} (Binary skipped)`
-                      : `${file.path} — Click to inspect content`
+                      : `${file.path} — ${t('Click any file to inspect')}`
                   }
                 >
                   {file.name}
@@ -1314,7 +1489,7 @@ export default function App() {
                 {!file.isBinary && isLarge && (
                   <span
                     className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-700 border border-amber-500/30 shrink-0"
-                    title={`Large file (${formatBytes(file.size)})`}
+                    title={`${t('Large file')} (${formatBytes(file.size)})`}
                   >
                     LARGE
                   </span>
@@ -1328,7 +1503,7 @@ export default function App() {
                       type="button"
                       onClick={() => setPreviewFile(file)}
                       className="opacity-0 group-hover:opacity-100 text-slate-600 hover:text-indigo-600 transition-opacity p-0.5"
-                      title="Preview file"
+                      title={t('Preview file')}
                     >
                       <Eye className="w-3.5 h-3.5" />
                     </button>
@@ -1378,7 +1553,7 @@ export default function App() {
           <div className="p-5 rounded-2xl bg-indigo-100 border border-indigo-300 mb-4 animate-bounce">
             <Upload className="w-12 h-12 text-indigo-700" />
           </div>
-          <h2 className="text-2xl font-bold text-indigo-900 tracking-tight">Drop Folders or Files Here</h2>
+          <h2 className="text-2xl font-bold text-indigo-900 tracking-tight">{t('Drop Folders or Files Here')}</h2>
           <p className="text-indigo-700/80 text-sm mt-1">
             100% client-side ingestion • Nested folders & smart exclusions preserved
           </p>
@@ -1415,24 +1590,36 @@ export default function App() {
                   RepoFuse <span className="text-indigo-600 font-mono text-xs font-semibold">LOCAL</span>
                 </h1>
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-medium">
-                  100% Browser-Local
+                  {t('100% Browser-Local')}
                 </span>
               </div>
               <p className="text-xs text-slate-600 hidden sm:block">
-                Bundle local folders & codebases into clean, token-optimized LLM prompts
+                {t('Bundle local folders & codebases into clean, token-optimized LLM prompts')}
               </p>
             </div>
           </div>
 
           {/* Primary Workspace Actions */}
           <div className="flex items-center gap-2 flex-wrap">
+            <label className="sr-only" htmlFor="language-select">{t('Language')}</label>
+            <select
+              id="language-select"
+              aria-label={t('Language')}
+              value={language}
+              onChange={(e) => handleLanguageChange(e.target.value)}
+              className="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
+            >
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+
             <button
               type="button"
               onClick={() => folderInputRef.current?.click()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors shadow-sm shadow-indigo-600/20 cursor-pointer"
             >
               <FolderPlus className="w-3.5 h-3.5" />
-              <span>{files.length > 0 ? 'Add Folder' : 'Select Folder'}</span>
+              <span>{t(files.length > 0 ? 'Add Folder' : 'Select Folder')}</span>
             </button>
 
             <button
@@ -1441,7 +1628,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-medium transition-colors cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>{files.length > 0 ? 'Add Files' : 'Select Files'}</span>
+              <span>{t(files.length > 0 ? 'Add Files' : 'Select Files')}</span>
             </button>
 
             {files.length > 0 && showAdvancedControls && (
@@ -1451,7 +1638,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-medium transition-colors cursor-pointer"
               >
                 <Minimize2 className="w-3.5 h-3.5" />
-                <span>Simple View</span>
+                <span>{t('Simple View')}</span>
               </button>
             )}
 
@@ -1462,7 +1649,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 text-xs font-medium transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Load Sample Project</span>
+                <span>{t('Load Sample Project')}</span>
               </button>
             ) : (
               <button
@@ -1470,13 +1657,13 @@ export default function App() {
                 onClick={() => {
                   setFiles([]);
                   setPreviewFile(null);
-                  showToast('Workspace cleared');
+                  showToast(t('Workspace cleared'));
                 }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-950/50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-800/50 text-xs font-medium transition-colors cursor-pointer"
-                title="Clear all files from workspace"
+                title={t('Clear all files from workspace')}
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Clear</span>
+                <span className="hidden md:inline">{t('Clear')}</span>
               </button>
             )}
           </div>
@@ -1498,11 +1685,12 @@ export default function App() {
               </div>
 
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
-                Drop a project folder or files here
+                {t('Drop a project folder or files here')}
               </h2>
               <p className="text-sm text-slate-600 max-w-md mx-auto mb-6 leading-relaxed">
-                Your code never leaves your browser. Automatically skips <code className="text-slate-700">node_modules</code>,{' '}
-                <code className="text-slate-700">.git</code>, lockfiles, and binaries while calculating real-time LLM token budgets.
+                {t('Your code never leaves your browser.')} {t('Automatically skips')}{' '}
+                <code className="text-slate-700">node_modules</code>, <code className="text-slate-700">.git</code>,{' '}
+                {t('lockfiles, and binaries while calculating real-time LLM token budgets.')}
               </p>
 
               <div
@@ -1515,7 +1703,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
                 >
                   <FolderPlus className="w-4 h-4" />
-                  <span>Choose Local Folder</span>
+                  <span>{t('Choose Local Folder')}</span>
                 </button>
 
                 <button
@@ -1524,7 +1712,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-semibold transition-all cursor-pointer"
                 >
                   <FileCode className="w-4 h-4" />
-                  <span>Choose Individual Files</span>
+                  <span>{t('Choose Individual Files')}</span>
                 </button>
 
                 <button
@@ -1533,7 +1721,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 text-sm font-semibold transition-all cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>Try Sample Codebase</span>
+                  <span>{t('Try Sample Codebase')}</span>
                 </button>
               </div>
             </div>
@@ -1543,28 +1731,28 @@ export default function App() {
               <div className="p-4 rounded-xl bg-slate-50/50 border border-slate-200/80">
                 <div className="flex items-center gap-2 text-indigo-600 font-semibold text-xs mb-1">
                   <SlidersHorizontal className="w-3.5 h-3.5" />
-                  <span>Smart Exclusions</span>
+                  <span>{t('Smart Exclusions')}</span>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Interactive tri-state file tree with instant glob filters, binary skipping & size guards.
+                  {t('Interactive tri-state file tree with instant glob filters, binary skipping & size guards.')}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50/50 border border-slate-200/80">
                 <div className="flex items-center gap-2 text-emerald-700 font-semibold text-xs mb-1">
                   <Code2 className="w-3.5 h-3.5" />
-                  <span>Markdown, XML & JSON</span>
+                  <span>{t('Markdown, XML & JSON')}</span>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Optimized structured templates including Claude CDATA XML and custom prompt wrappers.
+                  {t('Optimized structured templates including Claude CDATA XML and custom prompt wrappers.')}
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-50/50 border border-slate-200/80">
                 <div className="flex items-center gap-2 text-amber-700 font-semibold text-xs mb-1">
                   <Cpu className="w-3.5 h-3.5" />
-                  <span>Token Estimates</span>
+                  <span>{t('Token Estimates')}</span>
                 </div>
                 <p className="text-xs text-slate-600">
-                  Code-aware token estimates update as you select files to help track bundle size.
+                  {t('Code-aware token estimates update as you select files to help track bundle size.')}
                 </p>
               </div>
             </div>
@@ -1577,12 +1765,12 @@ export default function App() {
               <Check className="w-6 h-6 text-emerald-700" />
             </div>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-              Your codebase is ready
+              {t('Your codebase is ready')}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              {outputStats.selectedCount.toLocaleString()} files selected ·{' '}
-              {outputStats.tokens.toLocaleString()} estimated tokens ·{' '}
-              {outputFormat.toUpperCase()} format
+              {outputStats.selectedCount.toLocaleString()} {t('files selected')} ·{' '}
+              {outputStats.tokens.toLocaleString()} {t('estimated tokens')} ·{' '}
+              {outputFormat.toUpperCase()} {t('format')}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -1593,7 +1781,7 @@ export default function App() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>Download</span>
+                <span>{t('Download')}</span>
               </button>
               <button
                 type="button"
@@ -1601,12 +1789,12 @@ export default function App() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-semibold transition-colors cursor-pointer"
               >
                 <SlidersHorizontal className="w-4 h-4" />
-                <span>Advance</span>
+                <span>{t('Advance')}</span>
               </button>
             </div>
 
             {isIngesting && (
-              <p className="mt-4 text-xs text-slate-500">Reading local files...</p>
+              <p className="mt-4 text-xs text-slate-500">{t('Reading local files...')}</p>
             )}
           </section>
         </main>
@@ -1629,12 +1817,12 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                    Smart Exclusions & Filters
+                    {t('Smart Exclusions & Filters')}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono text-slate-600">
-                    {exclusionPresets.filter((p) => p.enabled).length} active
+                    {exclusionPresets.filter((p) => p.enabled).length} {t('active')}
                   </span>
                   {exclusionsExpanded ? (
                     <ChevronDown className="w-4 h-4 text-slate-600" />
@@ -1666,7 +1854,7 @@ export default function App() {
                             }
                             className="rounded border-slate-300 bg-slate-100 text-indigo-500 focus:ring-indigo-500/40"
                           />
-                          <span className="text-xs text-slate-700 truncate">{preset.label}</span>
+                          <span className="text-xs text-slate-700 truncate">{t(preset.label)}</span>
                         </div>
                       </label>
                     ))}
@@ -1681,7 +1869,7 @@ export default function App() {
                         onChange={(e) => setExcludeLargeFiles(e.target.checked)}
                         className="rounded border-slate-300 bg-slate-100 text-indigo-500 focus:ring-indigo-500/40"
                       />
-                      <span>Skip files larger than</span>
+                      <span>{t('Skip files larger than')}</span>
                     </label>
                     <div className="flex items-center gap-1">
                       <input
@@ -1702,23 +1890,23 @@ export default function App() {
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <label className="text-[11px] font-medium text-slate-600">
-                        Custom Exclude Patterns (comma-separated)
+                        {t('Custom Exclude Patterns (comma-separated)')}
                       </label>
                       <button
                         type="button"
                         onClick={handleReapplyRules}
                         className="inline-flex items-center gap-1 text-[11px] text-indigo-600 hover:text-indigo-700 cursor-pointer"
-                        title="Reset manual checkbox overrides to match rules"
+                        title={t('Reset manual checkbox overrides to match rules')}
                       >
                         <RefreshCw className="w-3 h-3" />
-                        <span>Sync rules</span>
+                        <span>{t('Sync rules')}</span>
                       </button>
                     </div>
                     <input
                       type="text"
                       value={customPatterns}
                       onChange={(e) => setCustomPatterns(e.target.value)}
-                      placeholder="e.g. *.svg, migrations/, *.stories.tsx"
+                      placeholder={t('e.g. *.svg, migrations/, *.stories.tsx')}
                       className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                     />
                   </div>
@@ -1733,7 +1921,7 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <FolderOpen className="w-4 h-4 text-emerald-700" />
                   <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                    Project Files
+                    {t('Project Files')}
                   </h2>
                   <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-100 text-emerald-700 border border-slate-300/80">
                     {outputStats.selectedCount}/{outputStats.totalCount - outputStats.binaryCount}
@@ -1747,7 +1935,7 @@ export default function App() {
                     onChange={(e) => setShowExcludedInTree(e.target.checked)}
                     className="rounded border-slate-300 bg-slate-100 text-indigo-500"
                   />
-                  <span>Show excluded</span>
+                  <span>{t('Show excluded')}</span>
                 </label>
               </div>
 
@@ -1759,7 +1947,7 @@ export default function App() {
                     type="text"
                     value={treeSearch}
                     onChange={(e) => setTreeSearch(e.target.value)}
-                    placeholder="Filter files by name or path..."
+                    placeholder={t('Filter files by name or path...')}
                     className="w-full pl-8 pr-7 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                   />
                   {treeSearch && (
@@ -1780,14 +1968,14 @@ export default function App() {
                       onClick={() => handleSelectAll(true)}
                       className="px-2 py-1 rounded bg-slate-100/80 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
                     >
-                      Select All
+                      {t('Select All')}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSelectAll(false)}
                       className="px-2 py-1 rounded bg-slate-100/80 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"
                     >
-                      Deselect All
+                      {t('Deselect All')}
                     </button>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -1796,14 +1984,14 @@ export default function App() {
                       onClick={handleExpandAllFolders}
                       className="px-2 py-1 rounded bg-slate-100/50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 transition-colors cursor-pointer"
                     >
-                      Expand
+                      {t('Expand')}
                     </button>
                     <button
                       type="button"
                       onClick={handleCollapseAllFolders}
                       className="px-2 py-1 rounded bg-slate-100/50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 transition-colors cursor-pointer"
                     >
-                      Collapse
+                      {t('Collapse')}
                     </button>
                   </div>
                 </div>
@@ -1813,11 +2001,11 @@ export default function App() {
               <div className="p-2 max-h-[540px] overflow-y-auto custom-scrollbar">
                 {isIngesting ? (
                   <div className="py-12 text-center text-xs text-slate-600">
-                    Reading local files...
+                    {t('Reading local files...')}
                   </div>
                 ) : fileTree.subFolders.length === 0 && fileTree.sortedFiles.length === 0 ? (
                   <div className="py-10 text-center text-xs text-slate-500">
-                    No matching files found.
+                    {t('No matching files found.')}
                   </div>
                 ) : (
                   renderTreeNodes(fileTree, 0)
@@ -1826,8 +2014,8 @@ export default function App() {
 
               {/* Tree Footer Legend */}
               <div className="px-4 py-2 bg-white/60 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
-                <span>Click any file to inspect</span>
-                <span>{outputStats.binaryCount} binary skipped</span>
+                <span>{t('Click any file to inspect')}</span>
+                <span>{outputStats.binaryCount} {t('binary skipped')}</span>
               </div>
             </section>
           </aside>
@@ -1846,19 +2034,19 @@ export default function App() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                        Token Estimate
+                        {t('Token Estimate')}
                       </h2>
                     </div>
                     <p className="text-xs text-slate-600">
                       <span className="font-mono font-semibold text-emerald-700">
                         {outputStats.tokens.toLocaleString()}
                       </span>{' '}
-                      estimated tokens across{' '}
-                      <span className="font-mono text-slate-800">{outputStats.selectedCount}</span> files (
+                      {t('estimated tokens across')}{' '}
+                      <span className="font-mono text-slate-800">{outputStats.selectedCount}</span> {t('files')} (
                       <span className="font-mono text-slate-700">
                         {outputStats.lines.toLocaleString()}
                       </span>{' '}
-                      lines • {formatBytes(outputStats.chars)})
+                      {t('lines')} • {formatBytes(outputStats.chars)})
                     </p>
                   </div>
                 </div>
@@ -1870,7 +2058,7 @@ export default function App() {
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs text-slate-700 transition-colors cursor-pointer"
                   >
                     <BarChart3 className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Largest Files</span>
+                    <span>{t('Largest Files')}</span>
                   </button>
                 )}
               </div>
@@ -1882,7 +2070,7 @@ export default function App() {
                 {/* Format Tabs */}
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-600 mr-1">
-                    Format:
+                    {t('Format:')}
                   </span>
                   <div className="inline-flex p-1 rounded-lg bg-white border border-slate-200">
                     {[
@@ -1904,7 +2092,7 @@ export default function App() {
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
-                          <span>{fmt.label}</span>
+                          <span>{t(fmt.label)}</span>
                         </button>
                       );
                     })}
@@ -1920,7 +2108,7 @@ export default function App() {
                       onChange={(e) => setIncludeTree(e.target.checked)}
                       className="rounded border-slate-300 bg-slate-100 text-indigo-500"
                     />
-                    <span>Directory Tree</span>
+                    <span>{t('Directory Tree')}</span>
                   </label>
 
                   <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
@@ -1930,7 +2118,7 @@ export default function App() {
                       onChange={(e) => setIncludeMetadata(e.target.checked)}
                       className="rounded border-slate-300 bg-slate-100 text-indigo-500"
                     />
-                    <span>File Metadata</span>
+                    <span>{t('File Metadata')}</span>
                   </label>
 
                   <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
@@ -1940,7 +2128,7 @@ export default function App() {
                       onChange={(e) => setIncludeLineNumbers(e.target.checked)}
                       className="rounded border-slate-300 bg-slate-100 text-indigo-500"
                     />
-                    <span>Line Numbers</span>
+                    <span>{t('Line Numbers')}</span>
                   </label>
 
                   <label className="inline-flex items-center gap-1.5 cursor-pointer select-none">
@@ -1950,7 +2138,7 @@ export default function App() {
                       onChange={(e) => setStripEmptyLines(e.target.checked)}
                       className="rounded border-slate-300 bg-slate-100 text-indigo-500"
                     />
-                    <span>Strip Blank Lines</span>
+                    <span>{t('Strip Blank Lines')}</span>
                   </label>
                 </div>
               </div>
@@ -1961,7 +2149,7 @@ export default function App() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5 text-emerald-700" />
-                      Prompt Instructions:
+                      {t('Prompt Instructions:')}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {PROMPT_PRESETS.map((preset) => (
@@ -1975,21 +2163,21 @@ export default function App() {
                               : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200'
                           }`}
                         >
-                          {preset.name}
+                          {t(preset.name)}
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs">
-                    <span className="text-slate-500">Placement:</span>
+                    <span className="text-slate-500">{t('Placement:')}</span>
                     <select
                       value={promptPosition}
                       onChange={(e) => setPromptPosition(e.target.value)}
                       className="bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"
                     >
-                      <option value="prepend">Prepend (Top)</option>
-                      <option value="append">Append (Bottom)</option>
+                      <option value="prepend">{t('Prepend (Top)')}</option>
+                      <option value="append">{t('Append (Bottom)')}</option>
                     </select>
                   </div>
                 </div>
@@ -1999,7 +2187,7 @@ export default function App() {
                     rows={3}
                     value={customPromptText}
                     onChange={(e) => setCustomPromptText(e.target.value)}
-                    placeholder="Enter custom system instructions or prompt task to wrap around your codebase..."
+                    placeholder={t('Enter custom system instructions or prompt task to wrap around your codebase...')}
                     className="w-full p-2.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800 placeholder-slate-500 focus:outline-none focus:border-indigo-500 leading-relaxed"
                   />
                 )}
@@ -2013,7 +2201,7 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <Code2 className="w-4 h-4 text-indigo-600" />
                   <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800">
-                    Generated Context Output
+                    {t('Generated Context Output')}
                   </h2>
                   <span className="hidden sm:inline-block text-[11px] font-mono text-slate-600">
                     ({outputFormat.toUpperCase()})
@@ -2030,12 +2218,12 @@ export default function App() {
                     {copied ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-700" />
-                        <span className="text-emerald-700">Copied!</span>
+                        <span className="text-emerald-700">{t('Copied!')}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5" />
-                        <span>Copy to Clipboard</span>
+                        <span>{t('Copy to Clipboard')}</span>
                       </>
                     )}
                   </button>
@@ -2048,7 +2236,7 @@ export default function App() {
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>
-                      Download Bundle (.{outputFormat === 'markdown' ? 'md' : outputFormat})
+                      {t('Download Bundle')} (.{outputFormat === 'markdown' ? 'md' : outputFormat})
                     </span>
                   </button>
                 </div>
@@ -2060,8 +2248,9 @@ export default function App() {
                   <div className="flex items-center gap-2">
                     <Info className="w-4 h-4 shrink-0" />
                     <span>
-                      Showing first {PREVIEW_CHAR_LIMIT.toLocaleString()} characters for smooth UI performance. Copy & Download include the full{' '}
-                      <strong>{bundledOutput.length.toLocaleString()}</strong> chars.
+                      {t('Showing first')} {PREVIEW_CHAR_LIMIT.toLocaleString()}{' '}
+                      {t('characters for smooth UI performance. Copy & Download include the full')}{' '}
+                      <strong>{bundledOutput.length.toLocaleString()}</strong> {t('chars')}.
                     </span>
                   </div>
                   <button
@@ -2069,20 +2258,22 @@ export default function App() {
                     onClick={() => setShowFullOutput(true)}
                     className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 font-medium shrink-0 cursor-pointer"
                   >
-                    Render Full Preview
+                    {t('Render Full Preview')}
                   </button>
                 </div>
               )}
 
               {showFullOutput && bundledOutput.length > PREVIEW_CHAR_LIMIT && (
                 <div className="px-4 py-2 bg-slate-100/70 border-b border-slate-300 flex items-center justify-between text-xs text-slate-700">
-                  <span>Full preview rendered ({bundledOutput.length.toLocaleString()} chars).</span>
+                  <span>
+                    {t('Full preview rendered')} ({bundledOutput.length.toLocaleString()} {t('chars')}).
+                  </span>
                   <button
                     type="button"
                     onClick={() => setShowFullOutput(false)}
                     className="text-indigo-600 hover:underline cursor-pointer"
                   >
-                    Truncate preview
+                    {t('Truncate preview')}
                   </button>
                 </div>
               )}
@@ -2091,9 +2282,9 @@ export default function App() {
               {selectedFiles.length === 0 ? (
                 <div className="p-12 text-center">
                   <FileWarning className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-                  <h3 className="text-sm font-semibold text-slate-700">No files selected for output</h3>
+                  <h3 className="text-sm font-semibold text-slate-700">{t('No files selected for output')}</h3>
                   <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                    Check files or folders in the left project tree, or adjust your Smart Exclusion filters to include source files.
+                    {t('Check files or folders in the left project tree, or adjust your Smart Exclusion filters to include source files.')}
                   </p>
                 </div>
               ) : (
@@ -2124,8 +2315,8 @@ export default function App() {
                   {previewFile.path}
                 </h3>
                 <p className="text-xs text-slate-600 font-mono mt-0.5">
-                  Language: {previewFile.language} • Size: {formatBytes(previewFile.size)} • ~
-                  {previewFile.tokens.toLocaleString()} tokens
+                  {t('Language:')} {previewFile.language} • {t('Size:')} {formatBytes(previewFile.size)} • ~
+                  {previewFile.tokens.toLocaleString()} {t('tokens')}
                 </p>
               </div>
 
@@ -2143,8 +2334,8 @@ export default function App() {
                   }`}
                 >
                   {evaluatedFiles.find((f) => f.path === previewFile.path)?.selected
-                    ? 'Included in Bundle'
-                    : 'Excluded (Click to Include)'}
+                    ? t('Included in Bundle')
+                    : t('Excluded (Click to Include)')}
                 </button>
                 <button
                   type="button"
@@ -2179,7 +2370,7 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-amber-700" />
                 <h3 className="text-sm font-bold text-slate-900">
-                  Top Token-Heavy Selected Files
+                  {t('Top Token-Heavy Selected Files')}
                 </h3>
               </div>
               <button
@@ -2203,7 +2394,7 @@ export default function App() {
                     <div className="min-w-0 flex-1">
                       <p className="font-mono text-slate-800 truncate">{file.path}</p>
                       <p className="text-[11px] text-slate-500 font-mono">
-                        {formatBytes(file.size)} • {share}% of bundle tokens
+                        {formatBytes(file.size)} • {share}% {t('of bundle tokens')}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -2215,7 +2406,7 @@ export default function App() {
                         onClick={() => toggleFileSelection(file.path)}
                         className="px-2.5 py-1 rounded bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 border border-rose-500/30 text-[11px] font-medium cursor-pointer"
                       >
-                        Exclude
+                        {t('Exclude')}
                       </button>
                     </div>
                   </div>
