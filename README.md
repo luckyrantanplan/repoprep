@@ -38,9 +38,20 @@ Use `npm run format` to apply Prettier formatting. Tests use Vitest, React Testi
 
 ## Project structure
 
-- `src/core/` — bundle generation, file/exclusion helpers, settings, presets, and localization
-- `src/components/` — entry screens, project/output panels, and dialogs
-- `src/App.tsx` — application state and workflow orchestration
+```text
+src/
+├── App.tsx                 # Application state and workflow orchestration
+├── components/             # Entry screens, project/output panels, and dialogs
+├── core/                   # Bundle generation, file/exclusion logic, settings, and localization
+├── test/                   # Shared test setup
+├── App.test.tsx            # Application workflow tests
+└── index.css               # Global styles
+docs/
+└── architecture.md         # Architecture, data flow, and extension guide
+```
+
+See the [architecture and source guide](docs/architecture.md) for component and sequence diagrams,
+state flow, module responsibilities, and guidance for extending the app.
 
 Settings, including the selected language and output options, are stored in browser local storage.
 
