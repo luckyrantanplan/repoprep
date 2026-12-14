@@ -190,8 +190,12 @@ export function OutputSettingsPanel({
             </div>
 
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-slate-500">{t('Placement:')}</span>
+              <label htmlFor="prompt-placement" className="text-slate-500">
+                {t('Placement:')}
+              </label>
               <select
+                id="prompt-placement"
+                name="promptPlacement"
                 value={promptPosition}
                 onChange={(event) =>
                   onSetPromptPosition(event.target.value === 'append' ? 'append' : 'prepend')
@@ -205,15 +209,22 @@ export function OutputSettingsPanel({
           </div>
 
           {(promptPresetId !== 'none' || customPromptText.length > 0) && (
-            <textarea
-              rows={3}
-              value={customPromptText}
-              onChange={(event) => onSetCustomPromptText(event.target.value)}
-              placeholder={t(
-                'Enter custom system instructions or prompt task to wrap around your codebase...'
-              )}
-              className="w-full p-2.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800 placeholder-slate-500 focus:outline-none focus:border-indigo-500 leading-relaxed"
-            />
+            <>
+              <label className="sr-only" htmlFor="custom-prompt-instructions">
+                {t('Custom prompt instructions')}
+              </label>
+              <textarea
+                id="custom-prompt-instructions"
+                name="customPromptInstructions"
+                rows={3}
+                value={customPromptText}
+                onChange={(event) => onSetCustomPromptText(event.target.value)}
+                placeholder={t(
+                  'Enter custom system instructions or prompt task to wrap around your codebase...'
+                )}
+                className="w-full p-2.5 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-800 placeholder-slate-500 focus:outline-none focus:border-indigo-500 leading-relaxed"
+              />
+            </>
           )}
         </div>
       </section>

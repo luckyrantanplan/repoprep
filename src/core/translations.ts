@@ -51,6 +51,8 @@ export const FRENCH_TRANSLATIONS: Record<string, string> = {
     'Fichiers cachés et IDE (.vscode, .idea, .DS_Store)',
   active: 'actifs',
   'Skip files larger than': 'Ignorer les fichiers de plus de',
+  'Maximum file size (KB)': 'Taille maximale des fichiers (Ko)',
+  'Custom prompt instructions': 'Instructions personnalisées du prompt',
   'Custom Exclude Patterns (comma-separated)':
     'Motifs d’exclusion personnalisés (séparés par des virgules)',
   'Reset manual checkbox overrides to match rules':

@@ -995,14 +995,24 @@ export default function App() {
       onDrop={handleDrop}
     >
       {/* Hidden native inputs for file & nested directory selection */}
+      <label className="sr-only" htmlFor="file-upload-input">
+        {t('Select Files')}
+      </label>
       <input
+        id="file-upload-input"
+        name="files"
         ref={fileInputRef}
         type="file"
         multiple
         className="hidden"
         onChange={handleFileInputChange}
       />
+      <label className="sr-only" htmlFor="folder-upload-input">
+        {t('Select Folder')}
+      </label>
       <input
+        id="folder-upload-input"
+        name="folder"
         ref={folderInputRef}
         type="file"
         webkitdirectory=""

@@ -40,6 +40,12 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: 'Project Files' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Token Estimate' })).toBeTruthy();
+    expect(screen.getByRole('spinbutton', { name: 'Maximum file size (KB)' })).toBeTruthy();
+    expect(
+      screen.getByRole('textbox', { name: 'Custom Exclude Patterns (comma-separated)' })
+    ).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Filter files by name or path...' })).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'Placement:' })).toBeTruthy();
   });
 
   it('persists and restores the selected language', async () => {

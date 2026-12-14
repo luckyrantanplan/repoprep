@@ -98,7 +98,12 @@ export function SmartExclusionsPanel({
               <span>{t('Skip files larger than')}</span>
             </label>
             <div className="flex items-center gap-1">
+              <label className="sr-only" htmlFor="max-file-size-kb">
+                {t('Maximum file size (KB)')}
+              </label>
               <input
+                id="max-file-size-kb"
+                name="maxFileSizeKB"
                 type="number"
                 min={10}
                 max={10000}
@@ -116,7 +121,10 @@ export function SmartExclusionsPanel({
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-[11px] font-medium text-slate-600">
+              <label
+                htmlFor="custom-exclude-patterns"
+                className="text-[11px] font-medium text-slate-600"
+              >
                 {t('Custom Exclude Patterns (comma-separated)')}
               </label>
               <button
@@ -130,6 +138,8 @@ export function SmartExclusionsPanel({
               </button>
             </div>
             <input
+              id="custom-exclude-patterns"
+              name="customExcludePatterns"
               type="text"
               value={customPatterns}
               onChange={(event) => onSetCustomPatterns(event.target.value)}
@@ -203,7 +213,12 @@ export function ProjectExplorerPanel({
       <div className="p-3 border-b border-slate-200/80 space-y-2.5 bg-slate-50/30">
         <div className="relative">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <label className="sr-only" htmlFor="project-file-search">
+            {t('Filter files by name or path...')}
+          </label>
           <input
+            id="project-file-search"
+            name="projectFileSearch"
             type="text"
             value={treeSearch}
             onChange={(event) => onSetTreeSearch(event.target.value)}
