@@ -134,6 +134,76 @@ const PROMPT_PRESETS = [
   }
 ];
 
+const SETTINGS_STORAGE_KEY = 'repofuse-settings-v1';
+
+function loadSavedSettings() {
+  const defaults = {
+    exclusionPresets: DEFAULT_EXCLUSION_PRESETS,
+    customPatterns: '',
+    excludeLargeFiles: true,
+    maxFileSizeKB: 500,
+    showExcludedInTree: true,
+    outputFormat: 'markdown',
+    promptPresetId: 'none',
+    promptPosition: 'prepend',
+    customPromptText: '',
+    includeTree: true,
+    includeLineNumbers: false,
+    includeMetadata: true,
+    stripEmptyLines: false
+  };
+
+  try {
+    const stored = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
+    if (!stored) return defaults;
+
+    const saved = JSON.parse(stored);
+    if (!saved || typeof saved !== 'object') return defaults;
+
+    const validOutputFormats = ['markdown', 'xml', 'json'];
+    const validPromptPositions = ['prepend', 'append'];
+    const savedPresets = Array.isArray(saved.exclusionPresets) ? saved.exclusionPresets : [];
+
+    return {
+      ...defaults,
+      exclusionPresets: DEFAULT_EXCLUSION_PRESETS.map((preset) => {
+        const savedPreset = savedPresets.find(
+          (candidate) => candidate && typeof candidate === 'object' && candidate.id === preset.id
+        );
+        return {
+          ...preset,
+          enabled:
+            typeof savedPreset?.enabled === 'boolean' ? savedPreset.enabled : preset.enabled
+        };
+      }),
+      customPatterns: typeof saved.customPatterns === 'string' ? saved.customPatterns : defaults.customPatterns,
+      excludeLargeFiles: typeof saved.excludeLargeFiles === 'boolean' ? saved.excludeLargeFiles : defaults.excludeLargeFiles,
+      maxFileSizeKB:
+        typeof saved.maxFileSizeKB === 'number' && Number.isFinite(saved.maxFileSizeKB) && saved.maxFileSizeKB >= 10
+          ? saved.maxFileSizeKB
+          : defaults.maxFileSizeKB,
+      showExcludedInTree:
+        typeof saved.showExcludedInTree === 'boolean' ? saved.showExcludedInTree : defaults.showExcludedInTree,
+      outputFormat: validOutputFormats.includes(saved.outputFormat) ? saved.outputFormat : defaults.outputFormat,
+      promptPresetId: PROMPT_PRESETS.some((preset) => preset.id === saved.promptPresetId)
+        ? saved.promptPresetId
+        : defaults.promptPresetId,
+      promptPosition: validPromptPositions.includes(saved.promptPosition)
+        ? saved.promptPosition
+        : defaults.promptPosition,
+      customPromptText: typeof saved.customPromptText === 'string' ? saved.customPromptText : defaults.customPromptText,
+      includeTree: typeof saved.includeTree === 'boolean' ? saved.includeTree : defaults.includeTree,
+      includeLineNumbers:
+        typeof saved.includeLineNumbers === 'boolean' ? saved.includeLineNumbers : defaults.includeLineNumbers,
+      includeMetadata: typeof saved.includeMetadata === 'boolean' ? saved.includeMetadata : defaults.includeMetadata,
+      stripEmptyLines: typeof saved.stripEmptyLines === 'boolean' ? saved.stripEmptyLines : defaults.stripEmptyLines
+    };
+  } catch (error) {
+    console.error('Failed to load saved settings:', error);
+    return defaults;
+  }
+}
+
 const SAMPLE_PROJECT_FILES = [
   {
     path: 'acme-analytics/package.json',
@@ -560,28 +630,31 @@ async function extractFilesFromDataTransfer(
 export default function App() {
   // Workspace file state: array of { id, path, name, size, content, tokens, language, isBinary, manualOverride }
   const [files, setFiles] = useState([]);
+  const [showAdvancedControls, setShowAdvancedControls] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [isIngesting, setIsIngesting] = useState(false);
 
+  const [savedSettings] = useState(loadSavedSettings);
+
   // Exclusion & filter rules
-  const [exclusionPresets, setExclusionPresets] = useState(DEFAULT_EXCLUSION_PRESETS);
-  const [customPatterns, setCustomPatterns] = useState('');
-  const [excludeLargeFiles, setExcludeLargeFiles] = useState(true);
-  const [maxFileSizeKB, setMaxFileSizeKB] = useState(500);
-  const [showExcludedInTree, setShowExcludedInTree] = useState(true);
+  const [exclusionPresets, setExclusionPresets] = useState(savedSettings.exclusionPresets);
+  const [customPatterns, setCustomPatterns] = useState(savedSettings.customPatterns);
+  const [excludeLargeFiles, setExcludeLargeFiles] = useState(savedSettings.excludeLargeFiles);
+  const [maxFileSizeKB, setMaxFileSizeKB] = useState(savedSettings.maxFileSizeKB);
+  const [showExcludedInTree, setShowExcludedInTree] = useState(savedSettings.showExcludedInTree);
   const [treeSearch, setTreeSearch] = useState('');
   const [expandedFolders, setExpandedFolders] = useState(new Set());
   const [exclusionsExpanded, setExclusionsExpanded] = useState(true);
 
   // Output format & prompt engineering options
-  const [outputFormat, setOutputFormat] = useState('markdown'); // 'markdown' | 'xml' | 'json'
-  const [promptPresetId, setPromptPresetId] = useState('none');
-  const [promptPosition, setPromptPosition] = useState('prepend'); // 'prepend' | 'append'
-  const [customPromptText, setCustomPromptText] = useState('');
-  const [includeTree, setIncludeTree] = useState(true);
-  const [includeLineNumbers, setIncludeLineNumbers] = useState(false);
-  const [includeMetadata, setIncludeMetadata] = useState(true);
-  const [stripEmptyLines, setStripEmptyLines] = useState(false);
+  const [outputFormat, setOutputFormat] = useState(savedSettings.outputFormat);
+  const [promptPresetId, setPromptPresetId] = useState(savedSettings.promptPresetId);
+  const [promptPosition, setPromptPosition] = useState(savedSettings.promptPosition);
+  const [customPromptText, setCustomPromptText] = useState(savedSettings.customPromptText);
+  const [includeTree, setIncludeTree] = useState(savedSettings.includeTree);
+  const [includeLineNumbers, setIncludeLineNumbers] = useState(savedSettings.includeLineNumbers);
+  const [includeMetadata, setIncludeMetadata] = useState(savedSettings.includeMetadata);
+  const [stripEmptyLines, setStripEmptyLines] = useState(savedSettings.stripEmptyLines);
 
   // UI modals, previews & notifications
   const [previewFile, setPreviewFile] = useState(null);
@@ -599,6 +672,47 @@ export default function App() {
       setToastMessage((prev) => (prev?.msg === msg ? null : prev));
     }, 3200);
   }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        SETTINGS_STORAGE_KEY,
+        JSON.stringify({
+          exclusionPresets,
+          customPatterns,
+          excludeLargeFiles,
+          maxFileSizeKB,
+          showExcludedInTree,
+          outputFormat,
+          promptPresetId,
+          promptPosition,
+          customPromptText,
+          includeTree,
+          includeLineNumbers,
+          includeMetadata,
+          stripEmptyLines
+        })
+      );
+    } catch (error) {
+      console.error('Failed to save settings:', error);
+      showToast('Could not save settings in this browser.', 'error');
+    }
+  }, [
+    exclusionPresets,
+    customPatterns,
+    excludeLargeFiles,
+    maxFileSizeKB,
+    showExcludedInTree,
+    outputFormat,
+    promptPresetId,
+    promptPosition,
+    customPromptText,
+    includeTree,
+    includeLineNumbers,
+    includeMetadata,
+    stripEmptyLines,
+    showToast
+  ]);
 
   // Re-evaluate exclusion rules whenever rules or files change (respecting manual user overrides)
   const evaluatedFiles = useMemo(() => {
@@ -1330,6 +1444,17 @@ export default function App() {
               <span>{files.length > 0 ? 'Add Files' : 'Select Files'}</span>
             </button>
 
+            {files.length > 0 && showAdvancedControls && (
+              <button
+                type="button"
+                onClick={() => setShowAdvancedControls(false)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-medium transition-colors cursor-pointer"
+              >
+                <Minimize2 className="w-3.5 h-3.5" />
+                <span>Simple View</span>
+              </button>
+            )}
+
             {files.length === 0 ? (
               <button
                 type="button"
@@ -1444,6 +1569,46 @@ export default function App() {
               </div>
             </div>
           </div>
+        </main>
+      ) : !showAdvancedControls ? (
+        <main className="flex-1 flex items-center justify-center p-6">
+          <section className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div className="w-12 h-12 mb-5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+              <Check className="w-6 h-6 text-emerald-700" />
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Your codebase is ready
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              {outputStats.selectedCount.toLocaleString()} files selected ·{' '}
+              {outputStats.tokens.toLocaleString()} estimated tokens ·{' '}
+              {outputFormat.toUpperCase()} format
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                disabled={!bundledOutput || isIngesting}
+                onClick={handleDownloadBundle}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-sm font-semibold shadow-lg shadow-indigo-600/20 transition-colors cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAdvancedControls(true)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-sm font-semibold transition-colors cursor-pointer"
+              >
+                <SlidersHorizontal className="w-4 h-4" />
+                <span>Advance</span>
+              </button>
+            </div>
+
+            {isIngesting && (
+              <p className="mt-4 text-xs text-slate-500">Reading local files...</p>
+            )}
+          </section>
         </main>
       ) : (
         /* ================================================================== */
